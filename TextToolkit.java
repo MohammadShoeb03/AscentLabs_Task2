@@ -12,149 +12,161 @@ public class TextToolkit {
 
         while (true) {
 
-            System.out.println("\nChoose an option:");
-            System.out.println("1. Word and Character Count");
-            System.out.println("2. Reverse Text");
-            System.out.println("3. Palindrome Check");
-            System.out.println("4. Vowel and Consonant Count");
-            System.out.println("5. Convert Case (Upper / Lower)");
-            System.out.println("6. Enter New Text");
-            System.out.println("7. Exit");
+            System.out.println("\nTEXT TOOLKIT MENU");
+            System.out.println("1. Count Words");
+            System.out.println("2. Count Characters");
+            System.out.println("3. Count Vowels");
+            System.out.println("4. Reverse Text");
+            System.out.println("5. Check Palindrome");
+            System.out.println("6. Find Longest Word");
+            System.out.println("7. Enter New Text");
+            System.out.println("8. Exit");
+
             System.out.print("Enter your choice: ");
 
             if (!sc.hasNextInt()) {
-                System.out.println("Invalid input! Enter a number from 1 to 7.");
+                System.out.println("Please enter a valid number.");
                 sc.nextLine();
                 continue;
             }
 
-            int choice = sc.nextInt();
+            int option = sc.nextInt();
             sc.nextLine();
 
-            if (choice == 7) {
-                System.out.println("Exiting Text Toolkit.");
-                break;
-            }
+            switch (option) {
 
-            switch (choice) {
                 case 1:
-                    countWordsAndChars(text);
+                    countWords(text);
                     break;
+
                 case 2:
-                    System.out.println("Reversed text: " + reverseText(text));
+                    System.out.println("Total Characters: " + text.length());
                     break;
+
                 case 3:
-                    if (isPalindrome(text)) {
-                        System.out.println("It is a palindrome.");
-                    }
-                    else {
-                        System.out.println("It is not a palindrome.");
-                    }
+                    countVowels(text);
                     break;
+
                 case 4:
-                    countVowelsAndConsonants(text);
+                    System.out.println("Reversed Text: " + reverseText(text));
                     break;
+
                 case 5:
-                    System.out.println("Uppercase: " + text.toUpperCase());
-                    System.out.println("Lowercase: " + text.toLowerCase());
+                    if (checkPalindrome(text)) {
+                        System.out.println("It is a Palindrome.");
+                    } else {
+                        System.out.println("It is not a Palindrome.");
+                    }
                     break;
+
                 case 6:
+                    findLongest(text);
+                    break;
+
+                case 7:
                     System.out.print("Enter new text: ");
                     text = sc.nextLine();
+                    System.out.println("Text updated successfully.");
                     break;
+
+                case 8:
+                    System.out.println("Thank you for using Text Toolkit. Goodbye!");
+                    sc.close();
+                    return;
+
                 default:
-                    System.out.println("Please enter a choice between 1 and 7.");
+                    System.out.println("Invalid choice. Try again.");
             }
         }
-
-        sc.close();
     }
 
-    static void countWordsAndChars(String text) {
-        int charsWithSpaces = text.length();
-        int charsWithoutSpaces = 0;
-        int words = 0;
-        boolean inWord = false;
+    static void countWords(String text) {
+
+        text = text.trim();
+
+        if (text.isEmpty()) {
+            System.out.println("Total Words: 0");
+        } else {
+            String[] words = text.split("\\s+");
+            System.out.println("Total Words: " + words.length);
+        }
+    }
+
+    static void countVowels(String text) {
+
+        int count = 0;
+        text = text.toLowerCase();
 
         for (int i = 0; i < text.length(); i++) {
             char ch = text.charAt(i);
 
-            if (!Character.isWhitespace(ch)) {
-                charsWithoutSpaces++;
-                if (!inWord) {
-                    words++;
-                    inWord = true;
-                }
-            }
-            else {
-                inWord = false;
+            if (ch == 'a' || ch == 'e' || ch == 'i'
+                    || ch == 'o' || ch == 'u') {
+                count++;
             }
         }
 
-        System.out.println("Words: " + words);
-        System.out.println("Characters (with spaces): " + charsWithSpaces);
-        System.out.println("Characters (without spaces): " + charsWithoutSpaces);
+        System.out.println("Total Vowels: " + count);
     }
 
     static String reverseText(String text) {
-        StringBuilder reversed = new StringBuilder(text.length());
+
+        StringBuilder result = new StringBuilder(text.length());
 
         for (int i = text.length() - 1; i >= 0; i--) {
-            reversed.append(text.charAt(i));
+            result.append(text.charAt(i));
         }
 
-        return reversed.toString();
+        return result.toString();
     }
 
-    static boolean isPalindrome(String text) {
-        StringBuilder cleaned = new StringBuilder();
-        String lower = text.toLowerCase();
+    static boolean checkPalindrome(String text) {
 
-        for (int i = 0; i < lower.length(); i++) {
-            char ch = lower.charAt(i);
+        String word = text.toLowerCase().replaceAll("[^a-z0-9]", "");
 
-            if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) {
-                cleaned.append(ch);
-            }
-        }
-
-        if (cleaned.length() == 0) {
+        if (word.isEmpty()) {
             return false;
         }
 
-        int left = 0;
-        int right = cleaned.length() - 1;
+        int start = 0;
+        int end = word.length() - 1;
 
-        while (left < right) {
-            if (cleaned.charAt(left) != cleaned.charAt(right)) {
+        while (start < end) {
+            if (word.charAt(start) != word.charAt(end)) {
                 return false;
             }
-            left++;
-            right--;
+            start++;
+            end--;
         }
 
         return true;
     }
 
-    static void countVowelsAndConsonants(String text) {
-        int vowels = 0;
-        int consonants = 0;
-        String lower = text.toLowerCase();
+    static void findLongest(String text) {
 
-        for (int i = 0; i < lower.length(); i++) {
-            char ch = lower.charAt(i);
+        text = text.trim();
 
-            if (ch >= 'a' && ch <= 'z') {
-                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
-                    vowels++;
-                }
-                else {
-                    consonants++;
-                }
+        if (text.isEmpty()) {
+            System.out.println("No word found.");
+            return;
+        }
+
+        String[] words = text.split("\\s+");
+        String longest = "";
+
+        for (String word : words) {
+            String cleaned = word.replaceAll("[^a-zA-Z0-9]", "");
+
+            if (cleaned.length() > longest.length()) {
+                longest = cleaned;
             }
         }
 
-        System.out.println("Vowels: " + vowels);
-        System.out.println("Consonants: " + consonants);
+        if (longest.isEmpty()) {
+            System.out.println("No word found.");
+        } else {
+            System.out.println("Longest Word: " + longest);
+            System.out.println("Length: " + longest.length());
+        }
     }
 }
